@@ -1,0 +1,18 @@
+{
+  "name": "Furby 2012 Studio",
+  "short_name": "Furby 2012",
+  "description": "Contrôleur ultrasonore ComAir PWA pour Furby 2012 et Furby Boom",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23000000'/%3E%3Ccircle cx='256' cy='256' r='170' fill='%23a855f7' opacity='0.25'/%3E%3Ccircle cx='205' cy='235' r='44' fill='%23ffffff'/%3E%3Ccircle cx='307' cy='235' r='44' fill='%23ffffff'/%3E%3Ccircle cx='212' cy='235' r='20' fill='%23000000'/%3E%3Ccircle cx='300' cy='235' r='20' fill='%23000000'/%3E%3Cpolygon points='256,275 226,315 286,315' fill='%23facc15'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
