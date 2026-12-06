@@ -8,15 +8,13 @@
   <meta name="apple-mobile-web-app-title" content="Furby 2012" />
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Furby 2012 — ComAir Studio</title>
+  <title>Furby 2012 — ComAir Playroom</title>
   <style>
     :root {
       --bg: #000000;
       --glass: rgba(255, 255, 255, 0.06);
       --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-hover: rgba(255, 255, 255, 0.12);
       --accent: #a855f7;
-      --accent-glow: rgba(168, 85, 247, 0.35);
       --cyan: #22d3ee;
       --green: #34d399;
       --text: #f8fafc;
@@ -32,7 +30,7 @@
     body {
       margin: 0;
       padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 28px);
-      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.16), transparent 55%), var(--bg);
+      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.18), transparent 55%), var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
@@ -56,16 +54,15 @@
       font-size: 1.45rem;
       font-weight: 700;
       margin: 0;
-      letter-spacing: -0.02em;
     }
 
     .badge {
       font-size: 0.72rem;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(168, 85, 247, 0.2);
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      color: #e9d5ff;
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
       font-weight: 600;
     }
 
@@ -79,7 +76,7 @@
     }
 
     .card-title {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
@@ -101,7 +98,6 @@
       border-radius: 50%;
       background: #ef4444;
       box-shadow: 0 0 10px #ef4444;
-      flex-shrink: 0;
     }
 
     .dot.active {
@@ -111,32 +107,15 @@
 
     .console {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-      background: rgba(0, 0, 0, 0.65);
+      font-size: 0.75rem;
+      background: rgba(0, 0, 0, 0.7);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 10px;
       color: #cbd5e1;
-      max-height: 105px;
+      max-height: 125px;
       overflow-y: auto;
       line-height: 1.45;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 15px;
-      border: 1px solid rgba(168, 85, 247, 0.5);
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(59, 130, 246, 0.3));
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
     }
 
     .grid {
@@ -156,28 +135,16 @@
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
     }
 
     .action-btn:active {
-      background: rgba(168, 85, 247, 0.25);
+      background: rgba(168, 85, 247, 0.28);
       transform: scale(0.97);
     }
 
-    .action-btn .emoji {
-      font-size: 1.35rem;
-    }
-
-    .action-btn .label {
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .action-btn .code {
-      font-family: ui-monospace, monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
+    .action-btn .emoji { font-size: 1.35rem; }
+    .action-btn .label { font-size: 0.84rem; font-weight: 600; }
+    .action-btn .code { font-family: ui-monospace, monospace; font-size: 0.7rem; color: var(--muted); }
 
     .row-controls {
       display: flex;
@@ -187,8 +154,8 @@
 
     input[type="number"], select {
       flex: 1;
-      background: rgba(0, 0, 0, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #fff;
       padding: 11px 12px;
       border-radius: 13px;
@@ -197,13 +164,21 @@
     }
 
     .btn-sm {
-      padding: 11px 16px;
+      padding: 11px 14px;
       border-radius: 13px;
       border: 1px solid rgba(34, 211, 238, 0.45);
       background: rgba(34, 211, 238, 0.18);
       color: #cffafe;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .toggle-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 0.84rem;
     }
 
     .slider-group {
@@ -219,83 +194,48 @@
       width: 100%;
       accent-color: var(--accent);
     }
-
-    .rx-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 0.83rem;
-    }
-
-    .toggle-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-      font-size: 0.85rem;
-    }
-
-    .hint {
-      font-size: 0.76rem;
-      color: var(--muted);
-      line-height: 1.4;
-      margin: 0;
-    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Furby 2012 Studio</h1>
-        <span style="font-size: 0.78rem; color: var(--muted);">Protocole ComAir Ultrasons (16.4 – 18.6 kHz)</span>
+        <h1>Furby 2012 Playroom</h1>
+        <span style="font-size: 0.78rem; color: var(--muted);">ComAir 12-Quad + Footer 1032 + 500ms Gap</span>
       </div>
-      <span class="badge">PWA • Offline</span>
+      <span class="badge">Corrigé</span>
     </header>
 
-    <!-- Statut Audio & Micro -->
     <section class="card">
       <div class="status-row">
         <div style="display:flex; align-items:center; gap:8px;">
           <span id="audioDot" class="dot"></span>
-          <strong id="audioStatus" style="font-size:0.9rem;">Moteur audio en veille</strong>
+          <strong id="audioStatus" style="font-size:0.9rem;">Prêt à émettre</strong>
         </div>
-        <button id="initBtn" class="btn-sm">Activer Audio + Micro</button>
+        <button id="initBtn" class="btn-sm">Test Réveil (#869)</button>
       </div>
 
-      <div class="rx-box">
-        <span>Réponse RX Furby :</span>
-        <strong id="rxValue" style="font-family:monospace; color:var(--cyan);">En attente...</strong>
-      </div>
-
-      <div id="logBox" class="console">[Prêt] Appuie sur "Activer Audio + Micro", mets le volume iPhone à 85% et place le bas de l'iPhone à 10-15 cm du ventre du Furby.</div>
+      <div id="logBox" class="console">[Info] Protocole corrigé selon bbbenji/furbys_playroom & iafan/Hacksby : highByte/lowByte, table checksum 64 entrées, pied '1032' et silence 500 ms entre paquets.</div>
 
       <div class="slider-group">
         <div style="display:flex; justify-content:space-between;">
-          <span>Gain d'émission ultrasonore</span>
-          <span id="gainLabel">80%</span>
+          <span>Puissance signal (recommandé : 80–90%)</span>
+          <span id="gainLabel">85%</span>
         </div>
-        <input id="gainSlider" type="range" min="0.2" max="1.0" step="0.05" value="0.8" />
+        <input id="gainSlider" type="range" min="0.2" max="1.0" step="0.05" value="0.85" />
       </div>
 
       <div class="toggle-pill">
-        <span>Keep-Alive automatique (ping toutes les 8s)</span>
-        <input id="keepAliveChk" type="checkbox" style="width:18px; height:18px; accent-color:var(--accent);" />
+        <span>Mode Debug Audible (fréquences ÷10 pour entendre la mélodie)</span>
+        <input id="audibleDebugChk" type="checkbox" style="width:18px; height:18px; accent-color:var(--cyan);" />
       </div>
     </section>
 
-    <!-- Actions rapides Furby 2012 (Codes Hacksby / furbys_playroom) -->
     <section class="card">
-      <h2 class="card-title">Actions & Interactions (Hacksby)</h2>
+      <h2 class="card-title">Actions Vérifiées (furbys_playroom / Hacksby)</h2>
       <div class="grid" id="actionGrid"></div>
     </section>
 
-    <!-- Nourriture (Codes 350 - 419 de Hacksby) -->
     <section class="card">
       <h2 class="card-title">Nourrir le Furby</h2>
       <div class="row-controls">
@@ -304,52 +244,59 @@
       </div>
     </section>
 
-    <!-- Commande brute 0..1023 -->
     <section class="card">
-      <h2 class="card-title">Commande ComAir Brute (0 – 1023)</h2>
+      <h2 class="card-title">Commande Brute 10-Bit (0 – 1023)</h2>
       <div class="row-controls">
-        <input id="rawCodeInput" type="number" min="0" max="1023" value="820" placeholder="Code 0..1023" />
+        <input id="rawCodeInput" type="number" min="0" max="1023" value="863" />
         <button id="sendRawBtn" class="btn-sm">Émettre</button>
       </div>
-      <p class="hint" style="margin-top:10px;">
-        Structure ComAir : 2 paquets de 6 symboles quaternaires séparés de 45 ms, encadrés par <code>17 500 Hz</code> (porteuses : <code>0=16386</code>, <code>1=16943</code>, <code>3=18057</code>, <code>2=18614 Hz</code>).
-      </p>
     </section>
   </div>
 
   <script>
     /**
-     * Moteur ComAir Furby 2012 / Boom
-     * Basé sur les spécifications de iafan/Hacksby, nvjob/furby-web-app & bbbenji/furbys_playroom
+     * Port fidèle de la logique paquet ComAir de bbbenji/furbys_playroom (src/comair/packet.ts & commands.ts)
+     * et iafan/Hacksby (Furby::Packet).
      */
     const COMAIR = {
       sampleRate: 48000,
-      // Ordre physique non croissant des fréquences ComAir
+      // Ordre physique non croissant : 2 (18614 Hz) > 3 (18057 Hz)
       freqMap: {
-        0: 16386,
-        1: 16943,
-        2: 18614,
-        3: 18057
+        "0": 16386,
+        "1": 16943,
+        "2": 18614,
+        "3": 18057
       },
       framingFreq: 17500,
-      toneDuration: 0.016,     // 16 ms par symbole (standard ComAir ~62.5 baud)
-      packetGap: 0.045         // 45 ms de silence entre les 2 demi-trames
+      toneDuration: 0.016,   // 16 ms par symbole
+      crossfadeSec: 0.004,   // 4 ms de fondu croisé
+      packetGapSec: 0.500    // ~500 ms de silence entre Packet 1 et Packet 2
     };
 
-    // Catalogue de commandes vérifiées (Hacksby / furbys_playroom)
+    const FOOTER = "1032";
+
+    // Table checksum 64 entrées (octets 0..63 -> 4 chiffres quaternaires)
+    const CHECKSUMS = [
+      "0000", "0113", "0222", "0331", "1023", "1130", "1201", "1312",
+      "2012", "2101", "2230", "2323", "3031", "3122", "3213", "3300",
+      "0021", "0132", "0203", "0310", "1002", "1111", "1220", "1333",
+      "2033", "2120", "2211", "2302", "3010", "3103", "3232", "3321",
+      "0032", "0121", "0210", "0303", "1011", "1102", "1231", "1320",
+      "2020", "2133", "2202", "2311", "3003", "3110", "3221", "3332",
+      "0013", "0100", "0231", "0322", "1030", "1123", "1212", "1301",
+      "2001", "2112", "2223", "2330", "3022", "3131", "3200", "3313"
+    ];
+
+    // Commandes d'action documentées comme envoyables dans bbbenji/furbys_playroom
     const FURBY_ACTIONS = [
-      { label: "Demander Statut", emoji: "📡", code: 820 },
-      { label: "Réveil / Ping", emoji: "☀️", code: 862 },
-      { label: "Rire / Chatouilles", emoji: "😂", code: 863 },
-      { label: "Chanter / Musique", emoji: "🎵", code: 864 },
-      { label: "Danser", emoji: "💃", code: 865 },
-      { label: "Roter", emoji: "💨", code: 866 },
-      { label: "Péter", emoji: "☁️", code: 867 },
-      { label: "Éternuer", emoji: "🤧", code: 868 },
-      { label: "Bâiller / Dodo", emoji: "😴", code: 869 },
-      { label: "Surpris / Peur", emoji: "😱", code: 870 },
-      { label: "Énervé / Grognon", emoji: "😠", code: 872 },
-      { label: "Bisou / Câlin", emoji: "🥰", code: 874 }
+      { label: "Parler / Réveil", emoji: "💬", code: 869 },
+      { label: "Rire", emoji: "😂", code: 863 },
+      { label: "Roter", emoji: "💨", code: 864 },
+      { label: "Péter", emoji: "☁️", code: 865 },
+      { label: "Ronronner", emoji: "😻", code: 866 },
+      { label: "Éternuer", emoji: "🤧", code: 867 },
+      { label: "Chanter", emoji: "🎵", code: 868 },
+      { label: "Dormir", emoji: "😴", code: 862 }
     ];
 
     const FURBY_FOODS = [
@@ -367,17 +314,14 @@
     ];
 
     let audioCtx = null;
-    let analyser = null;
-    let micStream = null;
-    let keepAliveTimer = null;
     let isTransmitting = false;
 
     const logBox = document.getElementById("logBox");
     const audioDot = document.getElementById("audioDot");
     const audioStatus = document.getElementById("audioStatus");
-    const rxValue = document.getElementById("rxValue");
     const gainSlider = document.getElementById("gainSlider");
     const gainLabel = document.getElementById("gainLabel");
+    const audibleDebugChk = document.getElementById("audibleDebugChk");
 
     function log(msg) {
       const time = new Date().toLocaleTimeString("fr-FR", { hour12: false });
@@ -388,55 +332,43 @@
       gainLabel.textContent = `${Math.round(parseFloat(gainSlider.value) * 100)}%`;
     });
 
-    // Encodage exact du paquet ComAir (algorithme Hacksby : 10 bits -> checksum + base 4 -> 2 paquets de 6 symboles)
-    function encodeComAirPackets(commandInt) {
-      const cmd = Math.max(0, Math.min(1023, commandInt | 0));
-
-      // Calcul du checksum ComAir (somme pondérée modulo 16 sur les nibbles/paires de bits)
-      let checksum = 0;
-      for (let i = 0; i < 5; i++) {
-        const twoBits = (cmd >> (i * 2)) & 0x03;
-        checksum = (checksum + twoBits * (i + 1)) & 0x0F;
-      }
-
-      // Assemblage 14 bits (10 bits commande + 4 bits checksum) -> 7 chiffres quaternaires
-      const full14 = (cmd << 4) | checksum;
-      const q = [];
-      for (let i = 6; i >= 0; i--) {
-        q.push((full14 >> (i * 2)) & 0x03);
-      }
-
-      // Découpage ComAir en 2 paquets de 6 symboles encadrés par la porteuse 17 500 Hz (symboles impaires + framing)
-      // Paquet 1 : [F, q0, F, q1, F, q2, F, q3, F]
-      // Paquet 2 : [F, q3, F, q4, F, q5, F, q6, F]
-      const packet1 = [
-        COMAIR.framingFreq,
-        COMAIR.freqMap[q[0]],
-        COMAIR.framingFreq,
-        COMAIR.freqMap[q[1]],
-        COMAIR.framingFreq,
-        COMAIR.freqMap[q[2]],
-        COMAIR.framingFreq,
-        COMAIR.freqMap[q[3]],
-        COMAIR.framingFreq
-      ];
-
-      const packet2 = [
-        COMAIR.framingFreq,
-        COMAIR.freqMap[q[3]],
-        COMAIR.framingFreq,
-        COMAIR.freqMap[q[4]],
-        COMAIR.framingFreq,
-        COMAIR.freqMap[q[5]],
-        COMAIR.framingFreq,
-        COMAIR.freqMap[q[6]],
-        COMAIR.framingFreq
-      ];
-
-      return { packet1, packet2, qDigits: q.join("") };
+    function dec2bin6(n) {
+      return (n & 63).toString(2).padStart(6, "0");
     }
 
-    async function initAudioAndMic() {
+    function bin2quad(bin) {
+      let out = "";
+      for (let i = 0; i < bin.length; i += 2) {
+        out += parseInt(bin.slice(i, i + 2), 2).toString();
+      }
+      return out;
+    }
+
+    function encodeBytePacket(byteVal) {
+      const dataQuads = bin2quad("11" + dec2bin6(byteVal));
+      return dataQuads + CHECKSUMS[byteVal & 63] + FOOTER;
+    }
+
+    // Retourne [packet1_12quads, packet2_12quads]
+    function makeComAirPackets(command) {
+      const cmd = Math.max(0, Math.min(1023, command | 0));
+      const highByte = (cmd >> 5) & 31;       // 0..31
+      const lowByte = (cmd & 31) + 32;        // 32..63 (bit 6 forcé à 1)
+      return [encodeBytePacket(highByte), encodeBytePacket(lowByte)];
+    }
+
+    // Entrelacement avec le ton de cadrage X (17 500 Hz) : ['X', d0, 'X', d1, ..., 'X']
+    function quad12ToInterleavedFreqs(quad12, divisor = 1) {
+      const F = COMAIR.framingFreq / divisor;
+      const freqs = [F];
+      for (const ch of quad12) {
+        freqs.push(COMAIR.freqMap[ch] / divisor);
+        freqs.push(F);
+      }
+      return freqs;
+    }
+
+    async function ensureAudio() {
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AudioContextClass({ sampleRate: COMAIR.sampleRate });
@@ -444,144 +376,74 @@
       if (audioCtx.state === "suspended") {
         await audioCtx.resume();
       }
-
       audioDot.classList.add("active");
       audioStatus.textContent = `Audio actif (${audioCtx.sampleRate} Hz)`;
-      log(`Moteur Web Audio démarré à ${audioCtx.sampleRate} Hz.`);
-
-      // Activation du micro pour écouter les réponses du Furby (furbys_playroom RX)
-      try {
-        if (!micStream) {
-          micStream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-              echoCancellation: false,
-              noiseSuppression: false,
-              autoGainControl: false
-            }
-          });
-          const source = audioCtx.createMediaStreamSource(micStream);
-          analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 4096;
-          analyser.smoothingTimeConstant = 0.2;
-          source.connect(analyser);
-          startRxMonitor();
-          log("Écoute micro RX activée (détection 16–19 kHz).");
-        }
-      } catch (err) {
-        log("Micro non autorisé (l'envoi vers le Furby fonctionne quand même).");
-      }
     }
 
-    async function transmitComAir(commandCode, label = "") {
-      if (!audioCtx) {
-        await initAudioAndMic();
-      }
-      if (audioCtx.state === "suspended") {
-        await audioCtx.resume();
-      }
+    async function transmitCommand(commandCode, label = "") {
+      await ensureAudio();
       if (isTransmitting) return;
       isTransmitting = true;
 
+      const isDebug = audibleDebugChk.checked;
+      const divisor = isDebug ? 10 : 1;
+      const toneSec = isDebug ? 0.055 : COMAIR.toneDuration;
+      const gapSec = isDebug ? 0.350 : COMAIR.packetGapSec;
+      const fadeSec = isDebug ? 0.010 : COMAIR.crossfadeSec;
+
+      const [p1Quads, p2Quads] = makeComAirPackets(commandCode);
+      const p1Freqs = quad12ToInterleavedFreqs(p1Quads, divisor);
+      const p2Freqs = quad12ToInterleavedFreqs(p2Quads, divisor);
+
       const sr = audioCtx.sampleRate;
-      const { packet1, packet2, qDigits } = encodeComAirPackets(commandCode);
+      const toneSamples = Math.max(1, Math.floor(toneSec * sr));
+      const gapSamples = Math.max(1, Math.floor(gapSec * sr));
+      const fadeSamples = Math.min(Math.floor(fadeSec * sr), Math.floor(toneSamples / 4));
+
+      const totalSamples = (p1Freqs.length + p2Freqs.length) * toneSamples + gapSamples;
+      const buffer = audioCtx.createBuffer(1, totalSamples, sr);
+      const out = buffer.getChannelData(0);
       const gain = parseFloat(gainSlider.value);
 
-      const toneSamples = Math.floor(COMAIR.toneDuration * sr);
-      const gapSamples = Math.floor(COMAIR.packetGap * sr);
-      const totalSamples = (packet1.length + packet2.length) * toneSamples + gapSamples;
-
-      const buffer = audioCtx.createBuffer(1, totalSamples, sr);
-      const data = buffer.getChannelData(0);
-
-      let offset = 0;
+      let cursor = 0;
       let phase = 0;
-      const rampSamples = Math.min(48, Math.floor(toneSamples / 4));
 
-      function writePacket(freqs) {
+      function renderFreqList(freqs) {
         for (const freq of freqs) {
           const step = (2 * Math.PI * freq) / sr;
           for (let i = 0; i < toneSamples; i++) {
             let env = 1.0;
-            if (i < rampSamples) env = i / rampSamples;
-            else if (i > toneSamples - rampSamples) env = (toneSamples - i) / rampSamples;
-
-            data[offset++] = Math.sin(phase) * gain * env;
+            if (fadeSamples > 0 && i < fadeSamples) {
+              env = 0.5 * (1 - Math.cos((Math.PI * i) / fadeSamples));
+            } else if (fadeSamples > 0 && i >= toneSamples - fadeSamples) {
+              const rem = toneSamples - i - 1;
+              env = 0.5 * (1 - Math.cos((Math.PI * rem) / fadeSamples));
+            }
+            out[cursor++] = Math.sin(phase) * gain * env;
             phase += step;
           }
         }
       }
 
-      writePacket(packet1);
-      // Silence 45 ms entre les deux demi-paquets ComAir
-      for (let i = 0; i < gapSamples; i++) {
-        data[offset++] = 0;
-      }
-      writePacket(packet2);
+      renderFreqList(p1Freqs);
+      for (let i = 0; i < gapSamples; i++) out[cursor++] = 0;
+      renderFreqList(p2Freqs);
 
-      const source = audioCtx.createBufferSource();
-      source.buffer = buffer;
-      source.connect(audioCtx.destination);
-      source.onended = () => {
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(audioCtx.destination);
+      src.onended = () => {
         isTransmitting = false;
       };
-      source.start();
+      src.start();
 
-      log(`TX #${commandCode} ${label ? `(${label})` : ""} → base4 [${qDigits}]`);
+      log(
+        `TX #${commandCode} ${label ? `(${label})` : ""} → P1:${p1Quads} | 500ms | P2:${p2Quads}${
+          isDebug ? " [÷10 AUDIBLE]" : ""
+        }`
+      );
     }
 
-    // Décodeur FFT temps réel des porteuses ultrasonores émises par le Furby 2012
-    function startRxMonitor() {
-      if (!analyser) return;
-      const freqBins = new Float32Array(analyser.frequencyBinCount);
-      const nyquist = audioCtx.sampleRate / 2;
-      const carriers = [
-        { symbol: "0", freq: 16386 },
-        { symbol: "1", freq: 16943 },
-        { symbol: "F", freq: 17500 },
-        { symbol: "3", freq: 18057 },
-        { symbol: "2", freq: 18614 }
-      ];
-
-      let rxBuffer = "";
-      let lastSymbol = "";
-      let lastDetectTime = 0;
-
-      function poll() {
-        if (!isTransmitting) {
-          analyser.getFloatFrequencyData(freqBins);
-          let bestCarrier = null;
-          let maxDb = -68; // Seuil de détection ultrasonore
-
-          for (const c of carriers) {
-            const bin = Math.round((c.freq / nyquist) * freqBins.length);
-            const db = freqBins[bin];
-            if (db > maxDb) {
-              maxDb = db;
-              bestCarrier = c;
-            }
-          }
-
-          const now = performance.now();
-          if (bestCarrier && bestCarrier.symbol !== lastSymbol) {
-            lastSymbol = bestCarrier.symbol;
-            lastDetectTime = now;
-            if (bestCarrier.symbol !== "F") {
-              rxBuffer += bestCarrier.symbol;
-              if (rxBuffer.length > 12) rxBuffer = rxBuffer.slice(-12);
-              rxValue.textContent = `Symbole ${bestCarrier.symbol} (${bestCarrier.freq} Hz) | Trame: ${rxBuffer}`;
-            }
-          } else if (now - lastDetectTime > 500 && rxBuffer.length > 0) {
-            log(`RX Trame Furby détectée : [${rxBuffer}]`);
-            rxBuffer = "";
-            lastSymbol = "";
-          }
-        }
-        requestAnimationFrame(poll);
-      }
-      requestAnimationFrame(poll);
-    }
-
-    // Peuplement de l'interface
     const actionGrid = document.getElementById("actionGrid");
     FURBY_ACTIONS.forEach(item => {
       const btn = document.createElement("button");
@@ -591,7 +453,7 @@
         <span class="label">${item.label}</span>
         <span class="code">CMD #${item.code}</span>
       `;
-      btn.onclick = () => transmitComAir(item.code, item.label);
+      btn.onclick = () => transmitCommand(item.code, item.label);
       actionGrid.appendChild(btn);
     });
 
@@ -603,28 +465,17 @@
       foodSelect.appendChild(opt);
     });
 
-    document.getElementById("initBtn").onclick = initAudioAndMic;
+    document.getElementById("initBtn").onclick = () => transmitCommand(869, "Réveil / Parler");
     document.getElementById("sendFoodBtn").onclick = () => {
       const code = parseInt(foodSelect.value, 10);
       const label = foodSelect.options[foodSelect.selectedIndex].text;
-      transmitComAir(code, label);
+      transmitCommand(code, label);
     };
     document.getElementById("sendRawBtn").onclick = () => {
       const code = parseInt(document.getElementById("rawCodeInput").value, 10);
-      if (!isNaN(code)) transmitComAir(code, "Brut");
+      if (!isNaN(code)) transmitCommand(code, "Brut");
     };
 
-    document.getElementById("keepAliveChk").addEventListener("change", (e) => {
-      if (e.target.checked) {
-        keepAliveTimer = setInterval(() => transmitComAir(820, "Keep-Alive"), 8000);
-        log("Keep-Alive activé (ping statut #820 toutes les 8s).");
-      } else {
-        clearInterval(keepAliveTimer);
-        log("Keep-Alive désactivé.");
-      }
-    });
-
-    // Enregistrement du Service Worker PWA
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
