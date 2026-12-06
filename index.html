@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Furby 2012" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Furby 2012 — ComAir Studio</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-hover: rgba(255, 255, 255, 0.12);
+      --accent: #a855f7;
+      --accent-glow: rgba(168, 85, 247, 0.35);
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 28px);
+      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.16), transparent 55%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+      font-weight: 600;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+      flex-shrink: 0;
+    }
+
+    .dot.active {
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    .console {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px;
+      color: #cbd5e1;
+      max-height: 105px;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 15px;
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(59, 130, 246, 0.3));
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .action-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 13px 10px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .action-btn:active {
+      background: rgba(168, 85, 247, 0.25);
+      transform: scale(0.97);
+    }
+
+    .action-btn .emoji {
+      font-size: 1.35rem;
+    }
+
+    .action-btn .label {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .action-btn .code {
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .row-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="number"], select {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 11px 12px;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .btn-sm {
+      padding: 11px 16px;
+      border-radius: 13px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.18);
+      color: #cffafe;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .slider-group {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .rx-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
+    }
+
+    .toggle-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Furby 2012 Studio</h1>
+        <span style="font-size: 0.78rem; color: var(--muted);">Protocole ComAir Ultrasons (16.4 – 18.6 kHz)</span>
+      </div>
+      <span class="badge">PWA • Offline</span>
+    </header>
+
+    <!-- Statut Audio & Micro -->
+    <section class="card">
+      <div class="status-row">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="audioDot" class="dot"></span>
+          <strong id="audioStatus" style="font-size:0.9rem;">Moteur audio en veille</strong>
+        </div>
+        <button id="initBtn" class="btn-sm">Activer Audio + Micro</button>
+      </div>
+
+      <div class="rx-box">
+        <span>Réponse RX Furby :</span>
+        <strong id="rxValue" style="font-family:monospace; color:var(--cyan);">En attente...</strong>
+      </div>
+
+      <div id="logBox" class="console">[Prêt] Appuie sur "Activer Audio + Micro", mets le volume iPhone à 85% et place le bas de l'iPhone à 10-15 cm du ventre du Furby.</div>
+
+      <div class="slider-group">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Gain d'émission ultrasonore</span>
+          <span id="gainLabel">80%</span>
+        </div>
+        <input id="gainSlider" type="range" min="0.2" max="1.0" step="0.05" value="0.8" />
+      </div>
+
+      <div class="toggle-pill">
+        <span>Keep-Alive automatique (ping toutes les 8s)</span>
+        <input id="keepAliveChk" type="checkbox" style="width:18px; height:18px; accent-color:var(--accent);" />
+      </div>
+    </section>
+
+    <!-- Actions rapides Furby 2012 (Codes Hacksby / furbys_playroom) -->
+    <section class="card">
+      <h2 class="card-title">Actions & Interactions (Hacksby)</h2>
+      <div class="grid" id="actionGrid"></div>
+    </section>
+
+    <!-- Nourriture (Codes 350 - 419 de Hacksby) -->
+    <section class="card">
+      <h2 class="card-title">Nourrir le Furby</h2>
+      <div class="row-controls">
+        <select id="foodSelect"></select>
+        <button id="sendFoodBtn" class="btn-sm">Donner</button>
+      </div>
+    </section>
+
+    <!-- Commande brute 0..1023 -->
+    <section class="card">
+      <h2 class="card-title">Commande ComAir Brute (0 – 1023)</h2>
+      <div class="row-controls">
+        <input id="rawCodeInput" type="number" min="0" max="1023" value="820" placeholder="Code 0..1023" />
+        <button id="sendRawBtn" class="btn-sm">Émettre</button>
+      </div>
+      <p class="hint" style="margin-top:10px;">
+        Structure ComAir : 2 paquets de 6 symboles quaternaires séparés de 45 ms, encadrés par <code>17 500 Hz</code> (porteuses : <code>0=16386</code>, <code>1=16943</code>, <code>3=18057</code>, <code>2=18614 Hz</code>).
+      </p>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * Moteur ComAir Furby 2012 / Boom
+     * Basé sur les spécifications de iafan/Hacksby, nvjob/furby-web-app & bbbenji/furbys_playroom
+     */
+    const COMAIR = {
+      sampleRate: 48000,
+      // Ordre physique non croissant des fréquences ComAir
+      freqMap: {
+        0: 16386,
+        1: 16943,
+        2: 18614,
+        3: 18057
+      },
+      framingFreq: 17500,
+      toneDuration: 0.016,     // 16 ms par symbole (standard ComAir ~62.5 baud)
+      packetGap: 0.045         // 45 ms de silence entre les 2 demi-trames
+    };
+
+    // Catalogue de commandes vérifiées (Hacksby / furbys_playroom)
+    const FURBY_ACTIONS = [
+      { label: "Demander Statut", emoji: "📡", code: 820 },
+      { label: "Réveil / Ping", emoji: "☀️", code: 862 },
+      { label: "Rire / Chatouilles", emoji: "😂", code: 863 },
+      { label: "Chanter / Musique", emoji: "🎵", code: 864 },
+      { label: "Danser", emoji: "💃", code: 865 },
+      { label: "Roter", emoji: "💨", code: 866 },
+      { label: "Péter", emoji: "☁️", code: 867 },
+      { label: "Éternuer", emoji: "🤧", code: 868 },
+      { label: "Bâiller / Dodo", emoji: "😴", code: 869 },
+      { label: "Surpris / Peur", emoji: "😱", code: 870 },
+      { label: "Énervé / Grognon", emoji: "😠", code: 872 },
+      { label: "Bisou / Câlin", emoji: "🥰", code: 874 }
+    ];
+
+    const FURBY_FOODS = [
+      { label: "Pizza", code: 350 },
+      { label: "Hamburger", code: 352 },
+      { label: "Frites", code: 355 },
+      { label: "Sushi", code: 360 },
+      { label: "Glace", code: 365 },
+      { label: "Donut", code: 370 },
+      { label: "Pomme", code: 375 },
+      { label: "Banane", code: 380 },
+      { label: "Piment fort 🔥", code: 390 },
+      { label: "Chaussette sale 🧦", code: 405 },
+      { label: "Café expresso ☕", code: 412 }
+    ];
+
+    let audioCtx = null;
+    let analyser = null;
+    let micStream = null;
+    let keepAliveTimer = null;
+    let isTransmitting = false;
+
+    const logBox = document.getElementById("logBox");
+    const audioDot = document.getElementById("audioDot");
+    const audioStatus = document.getElementById("audioStatus");
+    const rxValue = document.getElementById("rxValue");
+    const gainSlider = document.getElementById("gainSlider");
+    const gainLabel = document.getElementById("gainLabel");
+
+    function log(msg) {
+      const time = new Date().toLocaleTimeString("fr-FR", { hour12: false });
+      logBox.innerHTML = `[${time}] ${msg}<br>` + logBox.innerHTML;
+    }
+
+    gainSlider.addEventListener("input", () => {
+      gainLabel.textContent = `${Math.round(parseFloat(gainSlider.value) * 100)}%`;
+    });
+
+    // Encodage exact du paquet ComAir (algorithme Hacksby : 10 bits -> checksum + base 4 -> 2 paquets de 6 symboles)
+    function encodeComAirPackets(commandInt) {
+      const cmd = Math.max(0, Math.min(1023, commandInt | 0));
+
+      // Calcul du checksum ComAir (somme pondérée modulo 16 sur les nibbles/paires de bits)
+      let checksum = 0;
+      for (let i = 0; i < 5; i++) {
+        const twoBits = (cmd >> (i * 2)) & 0x03;
+        checksum = (checksum + twoBits * (i + 1)) & 0x0F;
+      }
+
+      // Assemblage 14 bits (10 bits commande + 4 bits checksum) -> 7 chiffres quaternaires
+      const full14 = (cmd << 4) | checksum;
+      const q = [];
+      for (let i = 6; i >= 0; i--) {
+        q.push((full14 >> (i * 2)) & 0x03);
+      }
+
+      // Découpage ComAir en 2 paquets de 6 symboles encadrés par la porteuse 17 500 Hz (symboles impaires + framing)
+      // Paquet 1 : [F, q0, F, q1, F, q2, F, q3, F]
+      // Paquet 2 : [F, q3, F, q4, F, q5, F, q6, F]
+      const packet1 = [
+        COMAIR.framingFreq,
+        COMAIR.freqMap[q[0]],
+        COMAIR.framingFreq,
+        COMAIR.freqMap[q[1]],
+        COMAIR.framingFreq,
+        COMAIR.freqMap[q[2]],
+        COMAIR.framingFreq,
+        COMAIR.freqMap[q[3]],
+        COMAIR.framingFreq
+      ];
+
+      const packet2 = [
+        COMAIR.framingFreq,
+        COMAIR.freqMap[q[3]],
+        COMAIR.framingFreq,
+        COMAIR.freqMap[q[4]],
+        COMAIR.framingFreq,
+        COMAIR.freqMap[q[5]],
+        COMAIR.framingFreq,
+        COMAIR.freqMap[q[6]],
+        COMAIR.framingFreq
+      ];
+
+      return { packet1, packet2, qDigits: q.join("") };
+    }
+
+    async function initAudioAndMic() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass({ sampleRate: COMAIR.sampleRate });
+      }
+      if (audioCtx.state === "suspended") {
+        await audioCtx.resume();
+      }
+
+      audioDot.classList.add("active");
+      audioStatus.textContent = `Audio actif (${audioCtx.sampleRate} Hz)`;
+      log(`Moteur Web Audio démarré à ${audioCtx.sampleRate} Hz.`);
+
+      // Activation du micro pour écouter les réponses du Furby (furbys_playroom RX)
+      try {
+        if (!micStream) {
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            }
+          });
+          const source = audioCtx.createMediaStreamSource(micStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 4096;
+          analyser.smoothingTimeConstant = 0.2;
+          source.connect(analyser);
+          startRxMonitor();
+          log("Écoute micro RX activée (détection 16–19 kHz).");
+        }
+      } catch (err) {
+        log("Micro non autorisé (l'envoi vers le Furby fonctionne quand même).");
+      }
+    }
+
+    async function transmitComAir(commandCode, label = "") {
+      if (!audioCtx) {
+        await initAudioAndMic();
+      }
+      if (audioCtx.state === "suspended") {
+        await audioCtx.resume();
+      }
+      if (isTransmitting) return;
+      isTransmitting = true;
+
+      const sr = audioCtx.sampleRate;
+      const { packet1, packet2, qDigits } = encodeComAirPackets(commandCode);
+      const gain = parseFloat(gainSlider.value);
+
+      const toneSamples = Math.floor(COMAIR.toneDuration * sr);
+      const gapSamples = Math.floor(COMAIR.packetGap * sr);
+      const totalSamples = (packet1.length + packet2.length) * toneSamples + gapSamples;
+
+      const buffer = audioCtx.createBuffer(1, totalSamples, sr);
+      const data = buffer.getChannelData(0);
+
+      let offset = 0;
+      let phase = 0;
+      const rampSamples = Math.min(48, Math.floor(toneSamples / 4));
+
+      function writePacket(freqs) {
+        for (const freq of freqs) {
+          const step = (2 * Math.PI * freq) / sr;
+          for (let i = 0; i < toneSamples; i++) {
+            let env = 1.0;
+            if (i < rampSamples) env = i / rampSamples;
+            else if (i > toneSamples - rampSamples) env = (toneSamples - i) / rampSamples;
+
+            data[offset++] = Math.sin(phase) * gain * env;
+            phase += step;
+          }
+        }
+      }
+
+      writePacket(packet1);
+      // Silence 45 ms entre les deux demi-paquets ComAir
+      for (let i = 0; i < gapSamples; i++) {
+        data[offset++] = 0;
+      }
+      writePacket(packet2);
+
+      const source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(audioCtx.destination);
+      source.onended = () => {
+        isTransmitting = false;
+      };
+      source.start();
+
+      log(`TX #${commandCode} ${label ? `(${label})` : ""} → base4 [${qDigits}]`);
+    }
+
+    // Décodeur FFT temps réel des porteuses ultrasonores émises par le Furby 2012
+    function startRxMonitor() {
+      if (!analyser) return;
+      const freqBins = new Float32Array(analyser.frequencyBinCount);
+      const nyquist = audioCtx.sampleRate / 2;
+      const carriers = [
+        { symbol: "0", freq: 16386 },
+        { symbol: "1", freq: 16943 },
+        { symbol: "F", freq: 17500 },
+        { symbol: "3", freq: 18057 },
+        { symbol: "2", freq: 18614 }
+      ];
+
+      let rxBuffer = "";
+      let lastSymbol = "";
+      let lastDetectTime = 0;
+
+      function poll() {
+        if (!isTransmitting) {
+          analyser.getFloatFrequencyData(freqBins);
+          let bestCarrier = null;
+          let maxDb = -68; // Seuil de détection ultrasonore
+
+          for (const c of carriers) {
+            const bin = Math.round((c.freq / nyquist) * freqBins.length);
+            const db = freqBins[bin];
+            if (db > maxDb) {
+              maxDb = db;
+              bestCarrier = c;
+            }
+          }
+
+          const now = performance.now();
+          if (bestCarrier && bestCarrier.symbol !== lastSymbol) {
+            lastSymbol = bestCarrier.symbol;
+            lastDetectTime = now;
+            if (bestCarrier.symbol !== "F") {
+              rxBuffer += bestCarrier.symbol;
+              if (rxBuffer.length > 12) rxBuffer = rxBuffer.slice(-12);
+              rxValue.textContent = `Symbole ${bestCarrier.symbol} (${bestCarrier.freq} Hz) | Trame: ${rxBuffer}`;
+            }
+          } else if (now - lastDetectTime > 500 && rxBuffer.length > 0) {
+            log(`RX Trame Furby détectée : [${rxBuffer}]`);
+            rxBuffer = "";
+            lastSymbol = "";
+          }
+        }
+        requestAnimationFrame(poll);
+      }
+      requestAnimationFrame(poll);
+    }
+
+    // Peuplement de l'interface
+    const actionGrid = document.getElementById("actionGrid");
+    FURBY_ACTIONS.forEach(item => {
+      const btn = document.createElement("button");
+      btn.className = "action-btn";
+      btn.innerHTML = `
+        <span class="emoji">${item.emoji}</span>
+        <span class="label">${item.label}</span>
+        <span class="code">CMD #${item.code}</span>
+      `;
+      btn.onclick = () => transmitComAir(item.code, item.label);
+      actionGrid.appendChild(btn);
+    });
+
+    const foodSelect = document.getElementById("foodSelect");
+    FURBY_FOODS.forEach(food => {
+      const opt = document.createElement("option");
+      opt.value = food.code;
+      opt.textContent = `${food.label} (#${food.code})`;
+      foodSelect.appendChild(opt);
+    });
+
+    document.getElementById("initBtn").onclick = initAudioAndMic;
+    document.getElementById("sendFoodBtn").onclick = () => {
+      const code = parseInt(foodSelect.value, 10);
+      const label = foodSelect.options[foodSelect.selectedIndex].text;
+      transmitComAir(code, label);
+    };
+    document.getElementById("sendRawBtn").onclick = () => {
+      const code = parseInt(document.getElementById("rawCodeInput").value, 10);
+      if (!isNaN(code)) transmitComAir(code, "Brut");
+    };
+
+    document.getElementById("keepAliveChk").addEventListener("change", (e) => {
+      if (e.target.checked) {
+        keepAliveTimer = setInterval(() => transmitComAir(820, "Keep-Alive"), 8000);
+        log("Keep-Alive activé (ping statut #820 toutes les 8s).");
+      } else {
+        clearInterval(keepAliveTimer);
+        log("Keep-Alive désactivé.");
+      }
+    });
+
+    // Enregistrement du Service Worker PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
